@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "status": "confirmed",
+  "device": "general",
+  "checkedVersion": "v001",
+  "sources": [
+    {
+      "id": "devices",
+      "kind": "approved",
+      "source": "webapp-kit/design.md",
+      "section": "適用範圍與裝置優先順序",
+      "scope": "韓國 2026 海外直購關稅・增值稅・郵包簡易稅率（별표 2）・20萬韓元以下空運船運運費特例（시행규칙 제4조의3）・高級錶包逐件個別消費稅與教育稅之韓英雙語桌機雙欄、手機觸控與 A4 列印",
+      "reason": "一般全裝置法規試算工具，支援桌機鍵鼠、手機觸控與離線單檔",
+      "version": "R219 r3"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "kr-overseas-duty-2026",
+      "name": "輸入發貨國、運送方式、稅制（一般分項／郵包簡易稅率）、代表 HSK 品類、商品與運保金額、KCS 匯率、空運特例或合併課稅參數，即時試算總稅額與到手成本並匯出 CSV／A4",
+      "sources": [
+        "devices"
+      ],
+      "environments": [
+        {
+          "id": "phone",
+          "level": "primary",
+          "mobile": true,
+          "inputs": ["touch"],
+          "hardware": [],
+          "orientation": "portrait",
+          "css": { "min": [360, 740], "sample": [390, 844], "max": [1024, 1366] },
+          "dpr": [1],
+          "minimum": "頂列 ≤ 44px，首屏即見 2026 總稅額、免稅／課稅狀態與四項關鍵指標",
+          "fallback": "保留完整數值輸入、四組情境預設與純文字複製區",
+          "reason": "韓國消費者下單海外直購時以手機即時試算免稅門檻與總稅額"
+        },
+        {
+          "id": "landscape",
+          "level": "primary",
+          "mobile": true,
+          "inputs": ["touch"],
+          "hardware": [],
+          "orientation": "landscape",
+          "css": { "min": [740, 360], "sample": [844, 390], "max": [1366, 1024] },
+          "dpr": [1],
+          "minimum": "橫向旋轉後無水平溢位或遮擋，所有按鈕熱區 ≥ 44px",
+          "fallback": "保留垂直捲動與完整輸入結果對應",
+          "reason": "行動裝置橫向檢視與平板分割畫面"
+        },
+        {
+          "id": "desktop",
+          "level": "primary",
+          "mobile": false,
+          "inputs": ["mouse", "keyboard"],
+          "hardware": [],
+          "orientation": "any",
+          "css": { "min": [640, 480], "sample": [1280, 800], "max": [1920, 1080] },
+          "dpr": [1],
+          "minimum": "1280×800 左結果右輸入雙欄一屏收盡，支援鍵盤輸入、CSV 匯出與乾淨 A4 列印",
+          "fallback": "窄視窗自動退回單欄堆疊，保留全部功能",
+          "reason": "桌面瀏覽器核對海關申報、郵包簡易稅率與高級品個消稅"
+        }
+      ]
+    }
+  ]
+}

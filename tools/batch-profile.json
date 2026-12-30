@@ -1,0 +1,69 @@
+{
+  "version": "1.1.0",
+  "sourceVersion": "calculator-kit-1.1.0",
+  "shared": [
+    "calc-kit.js",
+    "tools/calculator-kit/calc-kit.css",
+    "tools/calculator-kit/runtime/json-schema-check.mjs",
+    "tools/calculator-kit/runtime/numeric.mjs",
+    "tools/calculator-kit/runtime/calendar.mjs",
+    "tools/calculator-kit/runtime/guardrails.mjs",
+    "tools/calculator-kit/runtime/primitives.mjs",
+    "tools/calculator-kit/runtime/validate.mjs",
+    "tools/calculator-kit/runtime/engine.mjs",
+    "tools/calculator-kit/runtime/runtime-ui.mjs"
+  ],
+  "artifacts": [
+    "calc-descriptor.js",
+    "tools/calculator-kit/descriptor.json",
+    "tools/calculator-kit/calculator-kit.lock.json",
+    "tools/oracles/index.json"
+  ],
+  "checks": {
+    "amountInput": {
+      "kind": "amount",
+      "basis": "KR-DUTY-AMOUNT: Strict USD cents parser (2 decimals, ungrouped, unsigned, 0..500,000.00)",
+      "regional": true
+    },
+    "itemPriceField": {
+      "kind": "field",
+      "basis": "Item price USD 0.00..500,000.00 (no grouping, non-negative)",
+      "regional": true
+    },
+    "intlShippingField": {
+      "kind": "field",
+      "basis": "International freight USD 0.00..50,000.00",
+      "regional": true
+    },
+    "kcsRateField": {
+      "kind": "field",
+      "basis": "KCS weekly customs exchange rate 1.00..10,000.00 KRW/USD",
+      "regional": true
+    },
+    "itemQtyField": {
+      "kind": "field",
+      "basis": "Quantity integer 1..99",
+      "regional": true
+    },
+    "seaParcelFreightField": {
+      "kind": "field",
+      "basis": "Sea-parcel standard freight KRW must be 0 when taxableFreightMode is actual",
+      "regional": true
+    },
+    "customDutyRateField": {
+      "kind": "field",
+      "basis": "Custom duty rate must be 0.00 when useCustomDutyRate is 0",
+      "regional": true
+    },
+    "usListDeMinimisBoundary": {
+      "kind": "boundary",
+      "basis": "US express list-clearance $200.00 de minimis cliff (KORUS FTA Art. 7.7)",
+      "regional": true
+    },
+    "formalDeclarationThreshold": {
+      "kind": "boundary",
+      "basis": "Express formal general import declaration threshold ($2,000.00)",
+      "regional": true
+    }
+  }
+}

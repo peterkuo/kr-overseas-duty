@@ -1,0 +1,1864 @@
+{
+  "schemaVersion": "1.0.0",
+  "appId": "kr-overseas-duty",
+  "r230Probes": {
+    "amount": {
+      "digits": 2,
+      "decimal": ".",
+      "group": ",",
+      "allowGrouping": false,
+      "allowSpaceGrouping": false,
+      "signed": false,
+      "empty": null,
+      "zero": 0,
+      "grouped": [
+        "1,200.00",
+        null
+      ],
+      "min": "0",
+      "max": "50000000",
+      "extra": [
+        [
+          "150.00",
+          15000
+        ],
+        [
+          "200.01",
+          20001
+        ],
+        [
+          "3500.00",
+          350000
+        ],
+        [
+          "-0.01",
+          null
+        ],
+        [
+          "12.345",
+          null
+        ]
+      ],
+      "basis": "KR-DUTY-AMOUNT: Strict USD cents parser (2 decimals, ungrouped, unsigned, 0..500,000.00)"
+    },
+    "fields": {
+      "itemPriceField": {
+        "field": "itemPriceUsd",
+        "outputId": "totalTaxKrw",
+        "evaluationDate": "2026-06-15",
+        "valid": [
+          "200.01",
+          74840
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "-1.00",
+            null
+          ],
+          [
+            "500000.01",
+            null
+          ],
+          [
+            "1,200.00",
+            null
+          ]
+        ],
+        "basis": "Item price USD 0.00..500,000.00 (no grouping, non-negative)"
+      },
+      "intlShippingField": {
+        "field": "intlShippingUsd",
+        "outputId": "actualCifKrw",
+        "evaluationDate": "2026-06-15",
+        "valid": [
+          "20.00",
+          308014
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "-5.00",
+            null
+          ],
+          [
+            "50000.01",
+            null
+          ]
+        ],
+        "basis": "International freight USD 0.00..50,000.00"
+      },
+      "kcsRateField": {
+        "field": "kcsRateKrw",
+        "outputId": "taxableValueKrw",
+        "evaluationDate": "2026-06-15",
+        "valid": [
+          "1400.00",
+          308014
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "0.00",
+            null
+          ],
+          [
+            "-1400.00",
+            null
+          ],
+          [
+            "10000.01",
+            null
+          ]
+        ],
+        "basis": "KCS weekly customs exchange rate 1.00..10,000.00 KRW/USD"
+      },
+      "itemQtyField": {
+        "field": "itemQty",
+        "outputId": "totalTaxKrw",
+        "evaluationDate": "2026-06-15",
+        "valid": [
+          "1",
+          74840
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "0",
+            null
+          ],
+          [
+            "-1",
+            null
+          ],
+          [
+            "100",
+            null
+          ]
+        ],
+        "basis": "Quantity integer 1..99"
+      },
+      "seaParcelFreightField": {
+        "field": "seaParcelFreightKrw",
+        "outputId": "taxableFreightKrw",
+        "evaluationDate": "2026-06-15",
+        "valid": [
+          "0",
+          28000
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "-100",
+            null
+          ],
+          [
+            "10000",
+            null
+          ]
+        ],
+        "basis": "Sea-parcel standard freight KRW must be 0 when taxableFreightMode is actual"
+      },
+      "customDutyRateField": {
+        "field": "customDutyRatePct",
+        "outputId": "appliedDutyRateBps",
+        "evaluationDate": "2026-06-15",
+        "valid": [
+          "0.00",
+          1300
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "-1.00",
+            null
+          ],
+          [
+            "8.00",
+            null
+          ],
+          [
+            "100.01",
+            null
+          ]
+        ],
+        "basis": "Custom duty rate must be 0.00 when useCustomDutyRate is 0"
+      }
+    },
+    "boundaries": {
+      "usListDeMinimisBoundary": {
+        "field": "itemPriceUsd",
+        "outputId": "totalTaxKrw",
+        "evaluationDate": "2026-06-15",
+        "before": [
+          "199.99",
+          0
+        ],
+        "at": [
+          "200.00",
+          0
+        ],
+        "after": [
+          "200.01",
+          74840
+        ],
+        "basis": "US express list-clearance $200.00 de minimis cliff (KORUS FTA Art. 7.7)"
+      },
+      "formalDeclarationThreshold": {
+        "field": "itemPriceUsd",
+        "outputId": "requiresFormalDeclaration",
+        "evaluationDate": "2026-06-15",
+        "before": [
+          "1999.99",
+          false
+        ],
+        "at": [
+          "2000.00",
+          false
+        ],
+        "after": [
+          "2000.01",
+          true
+        ],
+        "basis": "Express formal general import declaration threshold ($2,000.00)"
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "kr-01-us-express-list-200-exact-exempt",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "kr-overseas-duty-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "KCS-EXCLUSION-2026",
+        "KORUS-FTA-7-7",
+        "CUSTOMS-RULE-45"
+      ],
+      "derivation": [
+        "LAW-SPEC Case 1: US express apparel $185+$15=$200.00 <= $200 exempt; intl shipping $25 excluded from goods price"
+      ],
+      "input": {
+        "dispatchCountry": "US",
+        "shippingMethod": "express",
+        "tariffMode": "itemized_general",
+        "category": "apparel",
+        "itemQty": "1",
+        "itemPriceUsd": "185.00",
+        "secondUnitPriceUsd": "0.00",
+        "originDomesticCostUsd": "15.00",
+        "intlShippingUsd": "25.00",
+        "insuranceUsd": "0.00",
+        "kcsRateKrw": "1400.00",
+        "taxableFreightMode": "actual",
+        "seaParcelFreightKrw": "0",
+        "ftaZeroDuty": "0",
+        "useCustomDutyRate": "0",
+        "customDutyRatePct": "0.00",
+        "isCombinedOrder": "0",
+        "combinedOtherGoodsUsd": "0.00",
+        "combinedOtherShippingUsd": "0.00",
+        "combinedOtherInsuranceUsd": "0.00"
+      },
+      "expected": {
+        "isListClearanceEligible": true,
+        "deMinimisThresholdUsdCents": "20000",
+        "isDeMinimisExempt": true,
+        "actualCifKrw": "315000",
+        "taxableValueKrw": "0",
+        "totalTaxKrw": "0",
+        "totalLandedCostKrw": "315000"
+      }
+    },
+    {
+      "id": "kr-02-us-express-list-200-01-cliff-apparel",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "kr-overseas-duty-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "KCS-EXCLUSION-2026",
+        "CUSTOMS-ACT-30",
+        "VAT-ACT-29-30",
+        "NTMA-47"
+      ],
+      "derivation": [
+        "LAW-SPEC Case 2: US express apparel $200.01 cliff -> full CIF 308,014 KRW; 13% duty 40,040 + 10% VAT 34,800 = 74,840 KRW"
+      ],
+      "input": {
+        "dispatchCountry": "US",
+        "shippingMethod": "express",
+        "tariffMode": "itemized_general",
+        "category": "apparel",
+        "itemQty": "1",
+        "itemPriceUsd": "200.01",
+        "secondUnitPriceUsd": "0.00",
+        "originDomesticCostUsd": "0.00",
+        "intlShippingUsd": "20.00",
+        "insuranceUsd": "0.00",
+        "kcsRateKrw": "1400.00",
+        "taxableFreightMode": "actual",
+        "seaParcelFreightKrw": "0",
+        "ftaZeroDuty": "0",
+        "useCustomDutyRate": "0",
+        "customDutyRatePct": "0.00",
+        "isCombinedOrder": "0",
+        "combinedOtherGoodsUsd": "0.00",
+        "combinedOtherShippingUsd": "0.00",
+        "combinedOtherInsuranceUsd": "0.00"
+      },
+      "expected": {
+        "isDeMinimisExempt": false,
+        "taxableValueKrw": "308014",
+        "customsDutyKrw": "40040",
+        "vatKrw": "34800",
+        "totalTaxKrw": "74840",
+        "totalLandedCostKrw": "382854"
+      }
+    },
+    {
+      "id": "kr-03-us-express-supplements-150-general",
+      "origin": "independent-hand-calculation",
+      "kind": "statutory-scenario",
+      "ruleVersion": "kr-overseas-duty-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "KCS-EXCLUSION-2026",
+        "CUSTOMS-RULE-45",
+        "VAT-ACT-29-30"
+      ],
+      "derivation": [
+        "LAW-SPEC Case 3: US express health supplements forced general clearance $150 cap; $160+$15=245,000 KRW -> 8% duty 19,600 + VAT 26,460 = 46,060 KRW"
+      ],
+      "input": {
+        "dispatchCountry": "US",
+        "shippingMethod": "express",
+        "tariffMode": "itemized_general",
+        "category": "supplements",
+        "itemQty": "1",
+        "itemPriceUsd": "160.00",
+        "secondUnitPriceUsd": "0.00",
+        "originDomesticCostUsd": "0.00",
+        "intlShippingUsd": "15.00",
+        "insuranceUsd": "0.00",
+        "kcsRateKrw": "1400.00",
+        "taxableFreightMode": "actual",
+        "seaParcelFreightKrw": "0",
+        "ftaZeroDuty": "0",
+        "useCustomDutyRate": "0",
+        "customDutyRatePct": "0.00",
+        "isCombinedOrder": "0",
+        "combinedOtherGoodsUsd": "0.00",
+        "combinedOtherShippingUsd": "0.00",
+        "combinedOtherInsuranceUsd": "0.00"
+      },
+      "expected": {
+        "isListClearanceEligible": false,
+        "deMinimisThresholdUsdCents": "15000",
+        "isDeMinimisExempt": false,
+        "taxableValueKrw": "245000",
+        "customsDutyKrw": "19600",
+        "vatKrw": "26460",
+        "totalTaxKrw": "46060",
+        "totalLandedCostKrw": "291060"
+      }
+    },
+    {
+      "id": "kr-04a-us-postal-footwear-simplified-18pct",
+      "origin": "independent-hand-calculation",
+      "kind": "statutory-scenario",
+      "ruleVersion": "kr-overseas-duty-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "CUSTOMS-ACT-81",
+        "CUSTOMS-DECREE-SCHED2-2023",
+        "VAT-ACT-27-8"
+      ],
+      "derivation": [
+        "LAW-SPEC Case 4a: US postal/EMS footwear $180+$20=280,000 KRW under 2023-amended 18% postal simplified tariff = 50,400 KRW, VAT 0 KRW"
+      ],
+      "input": {
+        "dispatchCountry": "US",
+        "shippingMethod": "postal_ems",
+        "tariffMode": "postal_simplified",
+        "category": "footwear",
+        "itemQty": "1",
+        "itemPriceUsd": "180.00",
+        "secondUnitPriceUsd": "0.00",
+        "originDomesticCostUsd": "0.00",
+        "intlShippingUsd": "20.00",
+        "insuranceUsd": "0.00",
+        "kcsRateKrw": "1400.00",
+        "taxableFreightMode": "actual",
+        "seaParcelFreightKrw": "0",
+        "ftaZeroDuty": "0",
+        "useCustomDutyRate": "0",
+        "customDutyRatePct": "0.00",
+        "isCombinedOrder": "0",
+        "combinedOtherGoodsUsd": "0.00",
+        "combinedOtherShippingUsd": "0.00",
+        "combinedOtherInsuranceUsd": "0.00"
+      },
+      "expected": {
+        "deMinimisThresholdUsdCents": "15000",
+        "taxableValueKrw": "280000",
+        "simplifiedTaxKrw": "50400",
+        "customsDutyKrw": "0",
+        "vatKrw": "0",
+        "totalTaxKrw": "50400",
+        "totalLandedCostKrw": "330400"
+      }
+    },
+    {
+      "id": "kr-04b-us-postal-footwear-itemized-compare",
+      "origin": "independent-hand-calculation",
+      "kind": "statutory-scenario",
+      "ruleVersion": "kr-overseas-duty-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "CUSTOMS-ACT-30",
+        "VAT-ACT-29-30"
+      ],
+      "derivation": [
+        "LAW-SPEC Case 4b: Same US postal footwear under itemized general tariff -> 13% duty 36,400 + 10% VAT 31,640 = 68,040 KRW (+17,640 vs simplified)"
+      ],
+      "input": {
+        "dispatchCountry": "US",
+        "shippingMethod": "postal_ems",
+        "tariffMode": "itemized_general",
+        "category": "footwear",
+        "itemQty": "1",
+        "itemPriceUsd": "180.00",
+        "secondUnitPriceUsd": "0.00",
+        "originDomesticCostUsd": "0.00",
+        "intlShippingUsd": "20.00",
+        "insuranceUsd": "0.00",
+        "kcsRateKrw": "1400.00",
+        "taxableFreightMode": "actual",
+        "seaParcelFreightKrw": "0",
+        "ftaZeroDuty": "0",
+        "useCustomDutyRate": "0",
+        "customDutyRatePct": "0.00",
+        "isCombinedOrder": "0",
+        "combinedOtherGoodsUsd": "0.00",
+        "combinedOtherShippingUsd": "0.00",
+        "combinedOtherInsuranceUsd": "0.00"
+      },
+      "expected": {
+        "taxableValueKrw": "280000",
+        "simplifiedTaxKrw": "0",
+        "customsDutyKrw": "36400",
+        "vatKrw": "31640",
+        "totalTaxKrw": "68040",
+        "totalLandedCostKrw": "348040"
+      }
+    },
+    {
+      "id": "kr-05-us-express-radio-telecom-150-excluded",
+      "origin": "independent-hand-calculation",
+      "kind": "statutory-scenario",
+      "ruleVersion": "kr-overseas-duty-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "KCS-EXCLUSION-11-RADIO",
+        "HSK-8517143000",
+        "VAT-ACT-29-30"
+      ],
+      "derivation": [
+        "LAW-SPEC Case 5: US express Radio Waves Act telecom equipment excluded from $200 list clearance -> $150 cap; $180+$20=280,000 KRW, 0% WTO ITA duty + 10% VAT 28,000 KRW"
+      ],
+      "input": {
+        "dispatchCountry": "US",
+        "shippingMethod": "express",
+        "tariffMode": "itemized_general",
+        "category": "electronics_radio",
+        "itemQty": "1",
+        "itemPriceUsd": "180.00",
+        "secondUnitPriceUsd": "0.00",
+        "originDomesticCostUsd": "0.00",
+        "intlShippingUsd": "20.00",
+        "insuranceUsd": "0.00",
+        "kcsRateKrw": "1400.00",
+        "taxableFreightMode": "actual",
+        "seaParcelFreightKrw": "0",
+        "ftaZeroDuty": "0",
+        "useCustomDutyRate": "0",
+        "customDutyRatePct": "0.00",
+        "isCombinedOrder": "0",
+        "combinedOtherGoodsUsd": "0.00",
+        "combinedOtherShippingUsd": "0.00",
+        "combinedOtherInsuranceUsd": "0.00"
+      },
+      "expected": {
+        "isListClearanceEligible": false,
+        "deMinimisThresholdUsdCents": "15000",
+        "taxableValueKrw": "280000",
+        "customsDutyKrw": "0",
+        "vatKrw": "28000",
+        "totalTaxKrw": "28000",
+        "totalLandedCostKrw": "308000"
+      }
+    },
+    {
+      "id": "kr-06-other-cosmetics-6-5pct-truncation",
+      "origin": "independent-hand-calculation",
+      "kind": "statutory-scenario",
+      "ruleVersion": "kr-overseas-duty-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "HSK-3304992000",
+        "NTMA-47",
+        "VAT-ACT-29-30"
+      ],
+      "derivation": [
+        "LAW-SPEC Case 6: General country cosmetics 6.5% WTO, $160+$12.50 @ 1,385.50 = 238,998 KRW -> duty 15,530 + VAT 25,450 = 40,980 KRW"
+      ],
+      "input": {
+        "dispatchCountry": "OTHER",
+        "shippingMethod": "express",
+        "tariffMode": "itemized_general",
+        "category": "cosmetics_general",
+        "itemQty": "1",
+        "itemPriceUsd": "160.00",
+        "secondUnitPriceUsd": "0.00",
+        "originDomesticCostUsd": "0.00",
+        "intlShippingUsd": "12.50",
+        "insuranceUsd": "0.00",
+        "kcsRateKrw": "1385.50",
+        "taxableFreightMode": "actual",
+        "seaParcelFreightKrw": "0",
+        "ftaZeroDuty": "0",
+        "useCustomDutyRate": "0",
+        "customDutyRatePct": "0.00",
+        "isCombinedOrder": "0",
+        "combinedOtherGoodsUsd": "0.00",
+        "combinedOtherShippingUsd": "0.00",
+        "combinedOtherInsuranceUsd": "0.00"
+      },
+      "expected": {
+        "taxableValueKrw": "238998",
+        "customsDutyKrw": "15530",
+        "vatKrw": "25450",
+        "totalTaxKrw": "40980",
+        "totalLandedCostKrw": "279978"
+      }
+    },
+    {
+      "id": "kr-07-luxury-watch-3500-formal-ict-edu-vat",
+      "origin": "independent-hand-calculation",
+      "kind": "statutory-scenario",
+      "ruleVersion": "kr-overseas-duty-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "ICT-ACT-1",
+        "EDU-TAX-5",
+        "VAT-ACT-29-30",
+        "KCS-FORMAL-2000"
+      ],
+      "derivation": [
+        "LAW-SPEC Case 7: Luxury watch $3,500+$50=4,970,000 KRW formal personal import -> duty 397,600 + ICT 673,520 + Edu 202,050 + VAT 624,310 = 1,897,480 KRW"
+      ],
+      "input": {
+        "dispatchCountry": "OTHER",
+        "shippingMethod": "express",
+        "tariffMode": "itemized_general",
+        "category": "watches",
+        "itemQty": "1",
+        "itemPriceUsd": "3500.00",
+        "secondUnitPriceUsd": "0.00",
+        "originDomesticCostUsd": "0.00",
+        "intlShippingUsd": "50.00",
+        "insuranceUsd": "0.00",
+        "kcsRateKrw": "1400.00",
+        "taxableFreightMode": "actual",
+        "seaParcelFreightKrw": "0",
+        "ftaZeroDuty": "0",
+        "useCustomDutyRate": "0",
+        "customDutyRatePct": "0.00",
+        "isCombinedOrder": "0",
+        "combinedOtherGoodsUsd": "0.00",
+        "combinedOtherShippingUsd": "0.00",
+        "combinedOtherInsuranceUsd": "0.00"
+      },
+      "expected": {
+        "requiresFormalDeclaration": true,
+        "taxableValueKrw": "4970000",
+        "customsDutyKrw": "397600",
+        "ictBaseKrw": "3367600",
+        "ictKrw": "673520",
+        "eduTaxKrw": "202050",
+        "vatKrw": "624310",
+        "totalTaxKrw": "1897480",
+        "totalLandedCostKrw": "6867480"
+      }
+    },
+    {
+      "id": "kr-08-luxury-bag-fta-zero-duty-still-ict",
+      "origin": "independent-hand-calculation",
+      "kind": "statutory-scenario",
+      "ruleVersion": "kr-overseas-duty-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "ICT-ACT-1",
+        "EDU-TAX-5",
+        "VAT-ACT-29-30"
+      ],
+      "derivation": [
+        "LAW-SPEC Case 8: Luxury handbag $2,000 with FTA 0% duty -> CIF 2,800,000 KRW, duty 0, ICT 160,000, Edu 48,000, VAT 300,800 = 508,800 KRW"
+      ],
+      "input": {
+        "dispatchCountry": "OTHER",
+        "shippingMethod": "express",
+        "tariffMode": "itemized_general",
+        "category": "bags",
+        "itemQty": "1",
+        "itemPriceUsd": "2000.00",
+        "secondUnitPriceUsd": "0.00",
+        "originDomesticCostUsd": "0.00",
+        "intlShippingUsd": "0.00",
+        "insuranceUsd": "0.00",
+        "kcsRateKrw": "1400.00",
+        "taxableFreightMode": "actual",
+        "seaParcelFreightKrw": "0",
+        "ftaZeroDuty": "1",
+        "useCustomDutyRate": "0",
+        "customDutyRatePct": "0.00",
+        "isCombinedOrder": "0",
+        "combinedOtherGoodsUsd": "0.00",
+        "combinedOtherShippingUsd": "0.00",
+        "combinedOtherInsuranceUsd": "0.00"
+      },
+      "expected": {
+        "taxableValueKrw": "2800000",
+        "customsDutyKrw": "0",
+        "ictKrw": "160000",
+        "eduTaxKrw": "48000",
+        "vatKrw": "300800",
+        "totalTaxKrw": "508800",
+        "totalLandedCostKrw": "3308800"
+      }
+    },
+    {
+      "id": "kr-09-combined-shipping-same-day-same-supplier",
+      "origin": "independent-hand-calculation",
+      "kind": "statutory-scenario",
+      "ruleVersion": "kr-overseas-duty-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "KCS-NOTICE-68-69",
+        "CUSTOMS-ACT-30"
+      ],
+      "derivation": [
+        "LAW-SPEC Case 9: Combined order ($90+$10) + ($80+$10) = $170 goods > $150 -> CIF 266,000 KRW, 8% duty 21,280 + VAT 28,720 = 50,000 KRW"
+      ],
+      "input": {
+        "dispatchCountry": "OTHER",
+        "shippingMethod": "express",
+        "tariffMode": "itemized_general",
+        "category": "bags",
+        "itemQty": "1",
+        "itemPriceUsd": "90.00",
+        "secondUnitPriceUsd": "0.00",
+        "originDomesticCostUsd": "0.00",
+        "intlShippingUsd": "10.00",
+        "insuranceUsd": "0.00",
+        "kcsRateKrw": "1400.00",
+        "taxableFreightMode": "actual",
+        "seaParcelFreightKrw": "0",
+        "ftaZeroDuty": "0",
+        "useCustomDutyRate": "0",
+        "customDutyRatePct": "0.00",
+        "isCombinedOrder": "1",
+        "combinedOtherGoodsUsd": "80.00",
+        "combinedOtherShippingUsd": "10.00",
+        "combinedOtherInsuranceUsd": "0.00"
+      },
+      "expected": {
+        "effectiveGoodsPriceUsdCents": "17000",
+        "taxableValueKrw": "266000",
+        "customsDutyKrw": "21280",
+        "vatKrw": "28720",
+        "totalTaxKrw": "50000",
+        "totalLandedCostKrw": "316000"
+      }
+    },
+    {
+      "id": "kr-10-low-value-air-freight-cap-le-200k",
+      "origin": "independent-hand-calculation",
+      "kind": "statutory-scenario",
+      "ruleVersion": "kr-overseas-duty-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "CUSTOMS-RULE-4-3",
+        "CUSTOMS-DECREE-20"
+      ],
+      "derivation": [
+        "LAW-SPEC Case 10: Low-value air freight cap (goods 196,300 <= 200,000 KRW): taxableFreight=10,000, taxableValue=206,300, actualCif=235,300 -> tax 50,120, landed 285,420 KRW"
+      ],
+      "input": {
+        "dispatchCountry": "OTHER",
+        "shippingMethod": "express",
+        "tariffMode": "itemized_general",
+        "category": "apparel",
+        "itemQty": "1",
+        "itemPriceUsd": "151.00",
+        "secondUnitPriceUsd": "0.00",
+        "originDomesticCostUsd": "0.00",
+        "intlShippingUsd": "30.00",
+        "insuranceUsd": "0.00",
+        "kcsRateKrw": "1300.00",
+        "taxableFreightMode": "air_low_value_cap",
+        "seaParcelFreightKrw": "10000",
+        "ftaZeroDuty": "0",
+        "useCustomDutyRate": "0",
+        "customDutyRatePct": "0.00",
+        "isCombinedOrder": "0",
+        "combinedOtherGoodsUsd": "0.00",
+        "combinedOtherShippingUsd": "0.00",
+        "combinedOtherInsuranceUsd": "0.00"
+      },
+      "expected": {
+        "lowValueAirCapApplied": true,
+        "goodsValueKrw": "196300",
+        "actualFreightKrw": "39000",
+        "taxableFreightKrw": "10000",
+        "actualCifKrw": "235300",
+        "taxableValueKrw": "206300",
+        "customsDutyKrw": "26810",
+        "vatKrw": "23310",
+        "totalTaxKrw": "50120",
+        "totalLandedCostKrw": "285420"
+      }
+    },
+    {
+      "id": "kr-11-heterogeneous-luxury-bags-per-unit-ict",
+      "origin": "independent-hand-calculation",
+      "kind": "statutory-scenario",
+      "ruleVersion": "kr-overseas-duty-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "ICT-ACT-1",
+        "ICT-DECREE-4"
+      ],
+      "derivation": [
+        "LAW-SPEC Case 11: Heterogeneous luxury bags ₩3,000,000 + ₩1,000,000 (FTA 0% duty) -> per-unit ICT on bag 1 only: 200,000 + Edu 60,000 + VAT 426,000 = 686,000 KRW"
+      ],
+      "input": {
+        "dispatchCountry": "OTHER",
+        "shippingMethod": "express",
+        "tariffMode": "itemized_general",
+        "category": "bags",
+        "itemQty": "1",
+        "itemPriceUsd": "3000.00",
+        "secondUnitPriceUsd": "1000.00",
+        "originDomesticCostUsd": "0.00",
+        "intlShippingUsd": "0.00",
+        "insuranceUsd": "0.00",
+        "kcsRateKrw": "1000.00",
+        "taxableFreightMode": "actual",
+        "seaParcelFreightKrw": "0",
+        "ftaZeroDuty": "1",
+        "useCustomDutyRate": "0",
+        "customDutyRatePct": "0.00",
+        "isCombinedOrder": "0",
+        "combinedOtherGoodsUsd": "0.00",
+        "combinedOtherShippingUsd": "0.00",
+        "combinedOtherInsuranceUsd": "0.00"
+      },
+      "expected": {
+        "taxableValueKrw": "4000000",
+        "customsDutyKrw": "0",
+        "ictBaseKrw": "1000000",
+        "ictKrw": "200000",
+        "eduTaxKrw": "60000",
+        "vatKrw": "426000",
+        "totalTaxKrw": "686000",
+        "totalLandedCostKrw": "4686000"
+      }
+    },
+    {
+      "id": "kr-12-postal-watch-2000-formal-itemized-819260",
+      "origin": "independent-hand-calculation",
+      "kind": "statutory-scenario",
+      "ruleVersion": "kr-overseas-duty-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "CUSTOMS-ACT-81",
+        "KCS-POSTAL-1000",
+        "ICT-ACT-1",
+        "EDU-TAX-5",
+        "VAT-ACT-29-30"
+      ],
+      "derivation": [
+        "LAW-SPEC Case 12: Postal/EMS luxury watch $2,000 (> $1,000 formal threshold -> simplified excluded per Art. 81) -> itemized: duty 224,000 + ICT 204,800 + Edu 61,440 + VAT 329,020 = 819,260 KRW"
+      ],
+      "input": {
+        "dispatchCountry": "OTHER",
+        "shippingMethod": "postal_ems",
+        "tariffMode": "itemized_general",
+        "category": "watches",
+        "itemQty": "1",
+        "itemPriceUsd": "2000.00",
+        "secondUnitPriceUsd": "0.00",
+        "originDomesticCostUsd": "0.00",
+        "intlShippingUsd": "0.00",
+        "insuranceUsd": "0.00",
+        "kcsRateKrw": "1400.00",
+        "taxableFreightMode": "actual",
+        "seaParcelFreightKrw": "0",
+        "ftaZeroDuty": "0",
+        "useCustomDutyRate": "0",
+        "customDutyRatePct": "0.00",
+        "isCombinedOrder": "0",
+        "combinedOtherGoodsUsd": "0.00",
+        "combinedOtherShippingUsd": "0.00",
+        "combinedOtherInsuranceUsd": "0.00"
+      },
+      "expected": {
+        "requiresFormalDeclaration": true,
+        "taxableValueKrw": "2800000",
+        "customsDutyKrw": "224000",
+        "ictBaseKrw": "1024000",
+        "ictKrw": "204800",
+        "eduTaxKrw": "61440",
+        "vatKrw": "329020",
+        "totalTaxKrw": "819260",
+        "totalLandedCostKrw": "3619260"
+      }
+    },
+    {
+      "id": "kr-13-printed-books-over-200-vat-exempt",
+      "origin": "independent-hand-calculation",
+      "kind": "statutory-scenario",
+      "ruleVersion": "kr-overseas-duty-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "HSK-4901101000",
+        "VAT-ACT-27",
+        "VAT-DECREE-50"
+      ],
+      "derivation": [
+        "LAW-SPEC Case 13: Printed books $250+$20=378,000 KRW -> 0% duty, VAT 면세 0 KRW, total tax 0 KRW"
+      ],
+      "input": {
+        "dispatchCountry": "OTHER",
+        "shippingMethod": "express",
+        "tariffMode": "itemized_general",
+        "category": "books",
+        "itemQty": "1",
+        "itemPriceUsd": "250.00",
+        "secondUnitPriceUsd": "0.00",
+        "originDomesticCostUsd": "0.00",
+        "intlShippingUsd": "20.00",
+        "insuranceUsd": "0.00",
+        "kcsRateKrw": "1400.00",
+        "taxableFreightMode": "actual",
+        "seaParcelFreightKrw": "0",
+        "ftaZeroDuty": "0",
+        "useCustomDutyRate": "0",
+        "customDutyRatePct": "0.00",
+        "isCombinedOrder": "0",
+        "combinedOtherGoodsUsd": "0.00",
+        "combinedOtherShippingUsd": "0.00",
+        "combinedOtherInsuranceUsd": "0.00"
+      },
+      "expected": {
+        "isDeMinimisExempt": false,
+        "taxableValueKrw": "378000",
+        "customsDutyKrw": "0",
+        "vatKrw": "0",
+        "totalTaxKrw": "0",
+        "totalLandedCostKrw": "378000"
+      }
+    },
+    {
+      "id": "kr-14-other-express-150-00-exact-exempt",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "kr-overseas-duty-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "CUSTOMS-RULE-45"
+      ],
+      "derivation": [
+        "General country express toys exactly $150.00 goods + $20 shipping -> exempt, tax 0 KRW"
+      ],
+      "input": {
+        "dispatchCountry": "OTHER",
+        "shippingMethod": "express",
+        "tariffMode": "itemized_general",
+        "category": "toys",
+        "itemQty": "1",
+        "itemPriceUsd": "150.00",
+        "secondUnitPriceUsd": "0.00",
+        "originDomesticCostUsd": "0.00",
+        "intlShippingUsd": "20.00",
+        "insuranceUsd": "0.00",
+        "kcsRateKrw": "1400.00",
+        "taxableFreightMode": "actual",
+        "seaParcelFreightKrw": "0",
+        "ftaZeroDuty": "0",
+        "useCustomDutyRate": "0",
+        "customDutyRatePct": "0.00",
+        "isCombinedOrder": "0",
+        "combinedOtherGoodsUsd": "0.00",
+        "combinedOtherShippingUsd": "0.00",
+        "combinedOtherInsuranceUsd": "0.00"
+      },
+      "expected": {
+        "deMinimisThresholdUsdCents": "15000",
+        "isDeMinimisExempt": true,
+        "taxableValueKrw": "0",
+        "totalTaxKrw": "0",
+        "totalLandedCostKrw": "238000"
+      }
+    },
+    {
+      "id": "kr-15-other-express-150-01-cliff-toys",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "kr-overseas-duty-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "CUSTOMS-RULE-45",
+        "HSK-9503003493",
+        "NTMA-47"
+      ],
+      "derivation": [
+        "General country express toys $150.01 cliff + $15 shipping -> CIF 231,014 KRW; 8% duty 18,480 + VAT 24,940 = 43,420 KRW"
+      ],
+      "input": {
+        "dispatchCountry": "OTHER",
+        "shippingMethod": "express",
+        "tariffMode": "itemized_general",
+        "category": "toys",
+        "itemQty": "1",
+        "itemPriceUsd": "150.01",
+        "secondUnitPriceUsd": "0.00",
+        "originDomesticCostUsd": "0.00",
+        "intlShippingUsd": "15.00",
+        "insuranceUsd": "0.00",
+        "kcsRateKrw": "1400.00",
+        "taxableFreightMode": "actual",
+        "seaParcelFreightKrw": "0",
+        "ftaZeroDuty": "0",
+        "useCustomDutyRate": "0",
+        "customDutyRatePct": "0.00",
+        "isCombinedOrder": "0",
+        "combinedOtherGoodsUsd": "0.00",
+        "combinedOtherShippingUsd": "0.00",
+        "combinedOtherInsuranceUsd": "0.00"
+      },
+      "expected": {
+        "isDeMinimisExempt": false,
+        "taxableValueKrw": "231014",
+        "customsDutyKrw": "18480",
+        "vatKrw": "24940",
+        "totalTaxKrw": "43420",
+        "totalLandedCostKrw": "274434"
+      }
+    },
+    {
+      "id": "kr-16-us-express-electronics-it-200-exempt",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "kr-overseas-duty-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "KORUS-FTA-7-7",
+        "HSK-8517143000"
+      ],
+      "derivation": [
+        "US express list-eligible IT electronics $200.00 exact -> exempt"
+      ],
+      "input": {
+        "dispatchCountry": "US",
+        "shippingMethod": "express",
+        "tariffMode": "itemized_general",
+        "category": "electronics_it",
+        "itemQty": "1",
+        "itemPriceUsd": "200.00",
+        "secondUnitPriceUsd": "0.00",
+        "originDomesticCostUsd": "0.00",
+        "intlShippingUsd": "15.00",
+        "insuranceUsd": "0.00",
+        "kcsRateKrw": "1400.00",
+        "taxableFreightMode": "actual",
+        "seaParcelFreightKrw": "0",
+        "ftaZeroDuty": "0",
+        "useCustomDutyRate": "0",
+        "customDutyRatePct": "0.00",
+        "isCombinedOrder": "0",
+        "combinedOtherGoodsUsd": "0.00",
+        "combinedOtherShippingUsd": "0.00",
+        "combinedOtherInsuranceUsd": "0.00"
+      },
+      "expected": {
+        "isListClearanceEligible": true,
+        "deMinimisThresholdUsdCents": "20000",
+        "isDeMinimisExempt": true,
+        "totalTaxKrw": "0",
+        "totalLandedCostKrw": "301000"
+      }
+    },
+    {
+      "id": "kr-17-us-express-electronics-it-250-vat-only",
+      "origin": "independent-hand-calculation",
+      "kind": "statutory-scenario",
+      "ruleVersion": "kr-overseas-duty-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "HSK-8517143000",
+        "VAT-ACT-29-30"
+      ],
+      "derivation": [
+        "US express IT electronics $250+$20=378,000 KRW -> 0% WTO ITA duty + 10% VAT 37,800 KRW"
+      ],
+      "input": {
+        "dispatchCountry": "US",
+        "shippingMethod": "express",
+        "tariffMode": "itemized_general",
+        "category": "electronics_it",
+        "itemQty": "1",
+        "itemPriceUsd": "250.00",
+        "secondUnitPriceUsd": "0.00",
+        "originDomesticCostUsd": "0.00",
+        "intlShippingUsd": "20.00",
+        "insuranceUsd": "0.00",
+        "kcsRateKrw": "1400.00",
+        "taxableFreightMode": "actual",
+        "seaParcelFreightKrw": "0",
+        "ftaZeroDuty": "0",
+        "useCustomDutyRate": "0",
+        "customDutyRatePct": "0.00",
+        "isCombinedOrder": "0",
+        "combinedOtherGoodsUsd": "0.00",
+        "combinedOtherShippingUsd": "0.00",
+        "combinedOtherInsuranceUsd": "0.00"
+      },
+      "expected": {
+        "taxableValueKrw": "378000",
+        "customsDutyKrw": "0",
+        "vatKrw": "37800",
+        "totalTaxKrw": "37800",
+        "totalLandedCostKrw": "415800"
+      }
+    },
+    {
+      "id": "kr-18-us-express-functional-cosmetics-150-cap",
+      "origin": "independent-hand-calculation",
+      "kind": "statutory-scenario",
+      "ruleVersion": "kr-overseas-duty-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "KCS-EXCLUSION-2026",
+        "HSK-3304992000"
+      ],
+      "derivation": [
+        "US express functional cosmetics forced $150 cap -> $160+$10=238,000 KRW; 6.5% duty 15,470 + VAT 25,340 = 40,810 KRW"
+      ],
+      "input": {
+        "dispatchCountry": "US",
+        "shippingMethod": "express",
+        "tariffMode": "itemized_general",
+        "category": "cosmetics_functional",
+        "itemQty": "1",
+        "itemPriceUsd": "160.00",
+        "secondUnitPriceUsd": "0.00",
+        "originDomesticCostUsd": "0.00",
+        "intlShippingUsd": "10.00",
+        "insuranceUsd": "0.00",
+        "kcsRateKrw": "1400.00",
+        "taxableFreightMode": "actual",
+        "seaParcelFreightKrw": "0",
+        "ftaZeroDuty": "0",
+        "useCustomDutyRate": "0",
+        "customDutyRatePct": "0.00",
+        "isCombinedOrder": "0",
+        "combinedOtherGoodsUsd": "0.00",
+        "combinedOtherShippingUsd": "0.00",
+        "combinedOtherInsuranceUsd": "0.00"
+      },
+      "expected": {
+        "isListClearanceEligible": false,
+        "deMinimisThresholdUsdCents": "15000",
+        "taxableValueKrw": "238000",
+        "customsDutyKrw": "15470",
+        "vatKrw": "25340",
+        "totalTaxKrw": "40810",
+        "totalLandedCostKrw": "278810"
+      }
+    },
+    {
+      "id": "kr-19-us-express-food-150-cap",
+      "origin": "independent-hand-calculation",
+      "kind": "statutory-scenario",
+      "ruleVersion": "kr-overseas-duty-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "KCS-EXCLUSION-2026",
+        "HSK-1905901050"
+      ],
+      "derivation": [
+        "US express processed food forced $150 cap -> $155+$15=238,000 KRW; 8% duty 19,040 + VAT 25,700 = 44,740 KRW"
+      ],
+      "input": {
+        "dispatchCountry": "US",
+        "shippingMethod": "express",
+        "tariffMode": "itemized_general",
+        "category": "food",
+        "itemQty": "1",
+        "itemPriceUsd": "155.00",
+        "secondUnitPriceUsd": "0.00",
+        "originDomesticCostUsd": "0.00",
+        "intlShippingUsd": "15.00",
+        "insuranceUsd": "0.00",
+        "kcsRateKrw": "1400.00",
+        "taxableFreightMode": "actual",
+        "seaParcelFreightKrw": "0",
+        "ftaZeroDuty": "0",
+        "useCustomDutyRate": "0",
+        "customDutyRatePct": "0.00",
+        "isCombinedOrder": "0",
+        "combinedOtherGoodsUsd": "0.00",
+        "combinedOtherShippingUsd": "0.00",
+        "combinedOtherInsuranceUsd": "0.00"
+      },
+      "expected": {
+        "isListClearanceEligible": false,
+        "deMinimisThresholdUsdCents": "15000",
+        "taxableValueKrw": "238000",
+        "customsDutyKrw": "19040",
+        "vatKrw": "25700",
+        "totalTaxKrw": "44740",
+        "totalLandedCostKrw": "282740"
+      }
+    },
+    {
+      "id": "kr-20-us-postal-150-exact-exempt",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "kr-overseas-duty-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "CUSTOMS-RULE-45"
+      ],
+      "derivation": [
+        "US postal/EMS apparel $150.00 exact -> exempt even on postal_ems"
+      ],
+      "input": {
+        "dispatchCountry": "US",
+        "shippingMethod": "postal_ems",
+        "tariffMode": "postal_simplified",
+        "category": "apparel",
+        "itemQty": "1",
+        "itemPriceUsd": "150.00",
+        "secondUnitPriceUsd": "0.00",
+        "originDomesticCostUsd": "0.00",
+        "intlShippingUsd": "20.00",
+        "insuranceUsd": "0.00",
+        "kcsRateKrw": "1400.00",
+        "taxableFreightMode": "actual",
+        "seaParcelFreightKrw": "0",
+        "ftaZeroDuty": "0",
+        "useCustomDutyRate": "0",
+        "customDutyRatePct": "0.00",
+        "isCombinedOrder": "0",
+        "combinedOtherGoodsUsd": "0.00",
+        "combinedOtherShippingUsd": "0.00",
+        "combinedOtherInsuranceUsd": "0.00"
+      },
+      "expected": {
+        "deMinimisThresholdUsdCents": "15000",
+        "isDeMinimisExempt": true,
+        "simplifiedTaxKrw": "0",
+        "totalTaxKrw": "0",
+        "totalLandedCostKrw": "238000"
+      }
+    },
+    {
+      "id": "kr-21-us-postal-general-15pct-simplified",
+      "origin": "independent-hand-calculation",
+      "kind": "statutory-scenario",
+      "ruleVersion": "kr-overseas-duty-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "CUSTOMS-ACT-81",
+        "CUSTOMS-DECREE-SCHED2-2023",
+        "VAT-ACT-27-8"
+      ],
+      "derivation": [
+        "US postal/EMS toys $180+$20=280,000 KRW under 2023-amended 15% general simplified tariff = 42,000 KRW, VAT 0 KRW"
+      ],
+      "input": {
+        "dispatchCountry": "US",
+        "shippingMethod": "postal_ems",
+        "tariffMode": "postal_simplified",
+        "category": "toys",
+        "itemQty": "1",
+        "itemPriceUsd": "180.00",
+        "secondUnitPriceUsd": "0.00",
+        "originDomesticCostUsd": "0.00",
+        "intlShippingUsd": "20.00",
+        "insuranceUsd": "0.00",
+        "kcsRateKrw": "1400.00",
+        "taxableFreightMode": "actual",
+        "seaParcelFreightKrw": "0",
+        "ftaZeroDuty": "0",
+        "useCustomDutyRate": "0",
+        "customDutyRatePct": "0.00",
+        "isCombinedOrder": "0",
+        "combinedOtherGoodsUsd": "0.00",
+        "combinedOtherShippingUsd": "0.00",
+        "combinedOtherInsuranceUsd": "0.00"
+      },
+      "expected": {
+        "taxableValueKrw": "280000",
+        "simplifiedTaxKrw": "42000",
+        "vatKrw": "0",
+        "totalTaxKrw": "42000",
+        "totalLandedCostKrw": "322000"
+      }
+    },
+    {
+      "id": "kr-22-postal-simplified-luxury-1000-exact-below-1923k",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "kr-overseas-duty-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "CUSTOMS-ACT-81",
+        "CUSTOMS-DECREE-SCHED2-2023"
+      ],
+      "derivation": [
+        "Postal simplified watch exact $1,000.00 boundary (CIF 1,400,000 <= 1,923,000 KRW) -> eligible for simplified 15% = 210,000 KRW, requiresFormalDeclaration=false"
+      ],
+      "input": {
+        "dispatchCountry": "OTHER",
+        "shippingMethod": "postal_ems",
+        "tariffMode": "postal_simplified",
+        "category": "watches",
+        "itemQty": "1",
+        "itemPriceUsd": "1000.00",
+        "secondUnitPriceUsd": "0.00",
+        "originDomesticCostUsd": "0.00",
+        "intlShippingUsd": "0.00",
+        "insuranceUsd": "0.00",
+        "kcsRateKrw": "1400.00",
+        "taxableFreightMode": "actual",
+        "seaParcelFreightKrw": "0",
+        "ftaZeroDuty": "0",
+        "useCustomDutyRate": "0",
+        "customDutyRatePct": "0.00",
+        "isCombinedOrder": "0",
+        "combinedOtherGoodsUsd": "0.00",
+        "combinedOtherShippingUsd": "0.00",
+        "combinedOtherInsuranceUsd": "0.00"
+      },
+      "expected": {
+        "requiresFormalDeclaration": false,
+        "taxableValueKrw": "1400000",
+        "simplifiedTaxKrw": "210000",
+        "vatKrw": "0",
+        "totalTaxKrw": "210000",
+        "totalLandedCostKrw": "1610000"
+      }
+    },
+    {
+      "id": "kr-23-ems-electronics-it-200-itemized-28000",
+      "origin": "independent-hand-calculation",
+      "kind": "statutory-scenario",
+      "ruleVersion": "kr-overseas-duty-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "CUSTOMS-DECREE-96-2-1",
+        "HSK-8517143000",
+        "VAT-ACT-29-30"
+      ],
+      "derivation": [
+        "LAW-SPEC Case 14 (P0-02): US postal/EMS duty-free IT electronics $180+$20=280,000 KRW excluded from 15% simplified per Decree Art. 96(2)(1) -> 0% duty + 10% VAT = 28,000 KRW"
+      ],
+      "input": {
+        "dispatchCountry": "US",
+        "shippingMethod": "postal_ems",
+        "tariffMode": "itemized_general",
+        "category": "electronics_it",
+        "itemQty": "1",
+        "itemPriceUsd": "180.00",
+        "secondUnitPriceUsd": "0.00",
+        "originDomesticCostUsd": "0.00",
+        "intlShippingUsd": "20.00",
+        "insuranceUsd": "0.00",
+        "kcsRateKrw": "1400.00",
+        "taxableFreightMode": "actual",
+        "seaParcelFreightKrw": "0",
+        "ftaZeroDuty": "0",
+        "useCustomDutyRate": "0",
+        "customDutyRatePct": "0.00",
+        "isCombinedOrder": "0",
+        "combinedOtherGoodsUsd": "0.00",
+        "combinedOtherShippingUsd": "0.00",
+        "combinedOtherInsuranceUsd": "0.00"
+      },
+      "expected": {
+        "isDeMinimisExempt": false,
+        "taxableValueKrw": "280000",
+        "customsDutyKrw": "0",
+        "vatKrw": "28000",
+        "totalTaxKrw": "28000",
+        "totalLandedCostKrw": "308000"
+      }
+    },
+    {
+      "id": "kr-24-air-freight-boundary-200000-krw-applies",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "kr-overseas-duty-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "CUSTOMS-RULE-4-3"
+      ],
+      "derivation": [
+        "Low-value air freight cap exact 200,000 KRW goods boundary -> cap applies (12,000 vs 30,000 freight); tax 51,510, landed 281,510 KRW"
+      ],
+      "input": {
+        "dispatchCountry": "OTHER",
+        "shippingMethod": "express",
+        "tariffMode": "itemized_general",
+        "category": "apparel",
+        "itemQty": "1",
+        "itemPriceUsd": "200.00",
+        "secondUnitPriceUsd": "0.00",
+        "originDomesticCostUsd": "0.00",
+        "intlShippingUsd": "30.00",
+        "insuranceUsd": "0.00",
+        "kcsRateKrw": "1000.00",
+        "taxableFreightMode": "air_low_value_cap",
+        "seaParcelFreightKrw": "12000",
+        "ftaZeroDuty": "0",
+        "useCustomDutyRate": "0",
+        "customDutyRatePct": "0.00",
+        "isCombinedOrder": "0",
+        "combinedOtherGoodsUsd": "0.00",
+        "combinedOtherShippingUsd": "0.00",
+        "combinedOtherInsuranceUsd": "0.00"
+      },
+      "expected": {
+        "lowValueAirCapApplied": true,
+        "goodsValueKrw": "200000",
+        "taxableFreightKrw": "12000",
+        "actualCifKrw": "230000",
+        "taxableValueKrw": "212000",
+        "customsDutyKrw": "27560",
+        "vatKrw": "23950",
+        "totalTaxKrw": "51510",
+        "totalLandedCostKrw": "281510"
+      }
+    },
+    {
+      "id": "kr-25-air-freight-boundary-200001-krw-no-cap",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "kr-overseas-duty-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "CUSTOMS-RULE-4-3"
+      ],
+      "derivation": [
+        "Low-value air freight cap exceeded (goods 200,010 > 200,000 KRW) -> cap does NOT apply; actual CIF 230,010, tax 55,890, landed 285,900 KRW"
+      ],
+      "input": {
+        "dispatchCountry": "OTHER",
+        "shippingMethod": "express",
+        "tariffMode": "itemized_general",
+        "category": "apparel",
+        "itemQty": "1",
+        "itemPriceUsd": "200.01",
+        "secondUnitPriceUsd": "0.00",
+        "originDomesticCostUsd": "0.00",
+        "intlShippingUsd": "30.00",
+        "insuranceUsd": "0.00",
+        "kcsRateKrw": "1000.00",
+        "taxableFreightMode": "air_low_value_cap",
+        "seaParcelFreightKrw": "12000",
+        "ftaZeroDuty": "0",
+        "useCustomDutyRate": "0",
+        "customDutyRatePct": "0.00",
+        "isCombinedOrder": "0",
+        "combinedOtherGoodsUsd": "0.00",
+        "combinedOtherShippingUsd": "0.00",
+        "combinedOtherInsuranceUsd": "0.00"
+      },
+      "expected": {
+        "lowValueAirCapApplied": false,
+        "goodsValueKrw": "200010",
+        "taxableFreightKrw": "30000",
+        "actualCifKrw": "230010",
+        "taxableValueKrw": "230010",
+        "customsDutyKrw": "29900",
+        "vatKrw": "25990",
+        "totalTaxKrw": "55890",
+        "totalLandedCostKrw": "285900"
+      }
+    },
+    {
+      "id": "kr-26-air-freight-sea-higher-than-actual-uses-actual",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "kr-overseas-duty-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "CUSTOMS-RULE-4-3"
+      ],
+      "derivation": [
+        "Low-value air freight cap when seaParcelFreight (15,000) > actualAirFreight (10,000) -> min() selects actual 10,000 KRW"
+      ],
+      "input": {
+        "dispatchCountry": "OTHER",
+        "shippingMethod": "express",
+        "tariffMode": "itemized_general",
+        "category": "apparel",
+        "itemQty": "1",
+        "itemPriceUsd": "160.00",
+        "secondUnitPriceUsd": "0.00",
+        "originDomesticCostUsd": "0.00",
+        "intlShippingUsd": "10.00",
+        "insuranceUsd": "0.00",
+        "kcsRateKrw": "1000.00",
+        "taxableFreightMode": "air_low_value_cap",
+        "seaParcelFreightKrw": "15000",
+        "ftaZeroDuty": "0",
+        "useCustomDutyRate": "0",
+        "customDutyRatePct": "0.00",
+        "isCombinedOrder": "0",
+        "combinedOtherGoodsUsd": "0.00",
+        "combinedOtherShippingUsd": "0.00",
+        "combinedOtherInsuranceUsd": "0.00"
+      },
+      "expected": {
+        "lowValueAirCapApplied": false,
+        "taxableFreightKrw": "10000",
+        "taxableValueKrw": "170000",
+        "customsDutyKrw": "22100",
+        "vatKrw": "19210",
+        "totalTaxKrw": "41310",
+        "totalLandedCostKrw": "211310"
+      }
+    },
+    {
+      "id": "kr-27-ict-boundary-exact-2000000-zero-ict",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "kr-overseas-duty-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "ICT-ACT-1",
+        "ICT-DECREE-4"
+      ],
+      "derivation": [
+        "Luxury watch duty-paid value exactly 2,000,000 KRW (FTA 0%) -> ICT 0, Edu 0, VAT 200,000"
+      ],
+      "input": {
+        "dispatchCountry": "OTHER",
+        "shippingMethod": "express",
+        "tariffMode": "itemized_general",
+        "category": "watches",
+        "itemQty": "1",
+        "itemPriceUsd": "2000.00",
+        "secondUnitPriceUsd": "0.00",
+        "originDomesticCostUsd": "0.00",
+        "intlShippingUsd": "0.00",
+        "insuranceUsd": "0.00",
+        "kcsRateKrw": "1000.00",
+        "taxableFreightMode": "actual",
+        "seaParcelFreightKrw": "0",
+        "ftaZeroDuty": "1",
+        "useCustomDutyRate": "0",
+        "customDutyRatePct": "0.00",
+        "isCombinedOrder": "0",
+        "combinedOtherGoodsUsd": "0.00",
+        "combinedOtherShippingUsd": "0.00",
+        "combinedOtherInsuranceUsd": "0.00"
+      },
+      "expected": {
+        "taxableValueKrw": "2000000",
+        "ictBaseKrw": "0",
+        "ictKrw": "0",
+        "eduTaxKrw": "0",
+        "vatKrw": "200000",
+        "totalTaxKrw": "200000",
+        "totalLandedCostKrw": "2200000"
+      }
+    },
+    {
+      "id": "kr-28-ict-boundary-2000050-triggers-10krw-ict",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "kr-overseas-duty-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "ICT-ACT-1",
+        "EDU-TAX-5",
+        "NTMA-47"
+      ],
+      "derivation": [
+        "Luxury watch duty-paid value 2,000,050 KRW (FTA 0%) -> excess 50, ICT 10, Edu trunc10(3)=0, VAT 200,000, totalTax 200,010"
+      ],
+      "input": {
+        "dispatchCountry": "OTHER",
+        "shippingMethod": "express",
+        "tariffMode": "itemized_general",
+        "category": "watches",
+        "itemQty": "1",
+        "itemPriceUsd": "2000.05",
+        "secondUnitPriceUsd": "0.00",
+        "originDomesticCostUsd": "0.00",
+        "intlShippingUsd": "0.00",
+        "insuranceUsd": "0.00",
+        "kcsRateKrw": "1000.00",
+        "taxableFreightMode": "actual",
+        "seaParcelFreightKrw": "0",
+        "ftaZeroDuty": "1",
+        "useCustomDutyRate": "0",
+        "customDutyRatePct": "0.00",
+        "isCombinedOrder": "0",
+        "combinedOtherGoodsUsd": "0.00",
+        "combinedOtherShippingUsd": "0.00",
+        "combinedOtherInsuranceUsd": "0.00"
+      },
+      "expected": {
+        "taxableValueKrw": "2000050",
+        "ictBaseKrw": "50",
+        "ictKrw": "10",
+        "eduTaxKrw": "0",
+        "vatKrw": "200000",
+        "totalTaxKrw": "200010",
+        "totalLandedCostKrw": "2200060"
+      }
+    },
+    {
+      "id": "kr-29-two-identical-luxury-watches-per-unit-ict",
+      "origin": "independent-hand-calculation",
+      "kind": "statutory-scenario",
+      "ruleVersion": "kr-overseas-duty-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "ICT-ACT-1",
+        "ICT-DECREE-4"
+      ],
+      "derivation": [
+        "2 identical luxury watches totaling 4,500,000 KRW (FTA 0%) -> 2*2,000,000 exempt, ICT base 500,000 -> ICT 100,000 + Edu 30,000 + VAT 463,000 = 593,000"
+      ],
+      "input": {
+        "dispatchCountry": "OTHER",
+        "shippingMethod": "express",
+        "tariffMode": "itemized_general",
+        "category": "watches",
+        "itemQty": "2",
+        "itemPriceUsd": "4500.00",
+        "secondUnitPriceUsd": "0.00",
+        "originDomesticCostUsd": "0.00",
+        "intlShippingUsd": "0.00",
+        "insuranceUsd": "0.00",
+        "kcsRateKrw": "1000.00",
+        "taxableFreightMode": "actual",
+        "seaParcelFreightKrw": "0",
+        "ftaZeroDuty": "1",
+        "useCustomDutyRate": "0",
+        "customDutyRatePct": "0.00",
+        "isCombinedOrder": "0",
+        "combinedOtherGoodsUsd": "0.00",
+        "combinedOtherShippingUsd": "0.00",
+        "combinedOtherInsuranceUsd": "0.00"
+      },
+      "expected": {
+        "taxableValueKrw": "4500000",
+        "ictBaseKrw": "500000",
+        "ictKrw": "100000",
+        "eduTaxKrw": "30000",
+        "vatKrw": "463000",
+        "totalTaxKrw": "593000",
+        "totalLandedCostKrw": "5093000"
+      }
+    },
+    {
+      "id": "kr-30-custom-duty-rate-override-8pct-basic-it",
+      "origin": "independent-hand-calculation",
+      "kind": "statutory-scenario",
+      "ruleVersion": "kr-overseas-duty-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "HSK-8517143000",
+        "CUSTOMS-ACT-30"
+      ],
+      "derivation": [
+        "Custom duty rate override 8.00% basic rate on IT electronics $250+$20=378,000 KRW -> duty 30,240 + VAT 40,820 = 71,060 KRW"
+      ],
+      "input": {
+        "dispatchCountry": "US",
+        "shippingMethod": "express",
+        "tariffMode": "itemized_general",
+        "category": "electronics_it",
+        "itemQty": "1",
+        "itemPriceUsd": "250.00",
+        "secondUnitPriceUsd": "0.00",
+        "originDomesticCostUsd": "0.00",
+        "intlShippingUsd": "20.00",
+        "insuranceUsd": "0.00",
+        "kcsRateKrw": "1400.00",
+        "taxableFreightMode": "actual",
+        "seaParcelFreightKrw": "0",
+        "ftaZeroDuty": "0",
+        "useCustomDutyRate": "1",
+        "customDutyRatePct": "8.00",
+        "isCombinedOrder": "0",
+        "combinedOtherGoodsUsd": "0.00",
+        "combinedOtherShippingUsd": "0.00",
+        "combinedOtherInsuranceUsd": "0.00"
+      },
+      "expected": {
+        "appliedDutyRateBps": "800",
+        "taxableValueKrw": "378000",
+        "customsDutyKrw": "30240",
+        "vatKrw": "40820",
+        "totalTaxKrw": "71060",
+        "totalLandedCostKrw": "449060"
+      }
+    },
+    {
+      "id": "kr-31-non-ten-krw-cascading-truncation-sequence",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "kr-overseas-duty-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "NTMA-47",
+        "ICT-ACT-1",
+        "EDU-TAX-5",
+        "VAT-ACT-29-30"
+      ],
+      "derivation": [
+        "Non-10-KRW cascading truncation sequence on watch $2,501.33+$17.77 @ 1,387.75: CIF 3,495,881 -> duty 279,670, ICT 355,110, Edu 106,530, VAT 423,710 = 1,165,020 KRW"
+      ],
+      "input": {
+        "dispatchCountry": "OTHER",
+        "shippingMethod": "express",
+        "tariffMode": "itemized_general",
+        "category": "watches",
+        "itemQty": "1",
+        "itemPriceUsd": "2501.33",
+        "secondUnitPriceUsd": "0.00",
+        "originDomesticCostUsd": "0.00",
+        "intlShippingUsd": "17.77",
+        "insuranceUsd": "0.00",
+        "kcsRateKrw": "1387.75",
+        "taxableFreightMode": "actual",
+        "seaParcelFreightKrw": "0",
+        "ftaZeroDuty": "0",
+        "useCustomDutyRate": "0",
+        "customDutyRatePct": "0.00",
+        "isCombinedOrder": "0",
+        "combinedOtherGoodsUsd": "0.00",
+        "combinedOtherShippingUsd": "0.00",
+        "combinedOtherInsuranceUsd": "0.00"
+      },
+      "expected": {
+        "taxableValueKrw": "3495881",
+        "customsDutyKrw": "279670",
+        "ictBaseKrw": "1775551",
+        "ictKrw": "355110",
+        "eduTaxKrw": "106530",
+        "vatKrw": "423710",
+        "totalTaxKrw": "1165020",
+        "totalLandedCostKrw": "4660901"
+      }
+    },
+    {
+      "id": "kr-32-jan1-2026-window-start",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "kr-overseas-duty-2026",
+      "evaluationDate": "2026-01-01",
+      "sourceRefs": [
+        "CUSTOMS-ACT-18"
+      ],
+      "derivation": [
+        "2026-01-01 active statutory window start boundary check"
+      ],
+      "input": {
+        "dispatchCountry": "US",
+        "shippingMethod": "express",
+        "tariffMode": "itemized_general",
+        "category": "apparel",
+        "itemQty": "1",
+        "itemPriceUsd": "200.01",
+        "secondUnitPriceUsd": "0.00",
+        "originDomesticCostUsd": "0.00",
+        "intlShippingUsd": "20.00",
+        "insuranceUsd": "0.00",
+        "kcsRateKrw": "1400.00",
+        "taxableFreightMode": "actual",
+        "seaParcelFreightKrw": "0",
+        "ftaZeroDuty": "0",
+        "useCustomDutyRate": "0",
+        "customDutyRatePct": "0.00",
+        "isCombinedOrder": "0",
+        "combinedOtherGoodsUsd": "0.00",
+        "combinedOtherShippingUsd": "0.00",
+        "combinedOtherInsuranceUsd": "0.00"
+      },
+      "expected": {
+        "totalTaxKrw": "74840",
+        "totalLandedCostKrw": "382854"
+      }
+    },
+    {
+      "id": "kr-33-dec31-2026-window-end",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "kr-overseas-duty-2026",
+      "evaluationDate": "2026-12-31",
+      "sourceRefs": [
+        "CUSTOMS-ACT-18"
+      ],
+      "derivation": [
+        "2026-12-31 active statutory window end boundary check"
+      ],
+      "input": {
+        "dispatchCountry": "US",
+        "shippingMethod": "express",
+        "tariffMode": "itemized_general",
+        "category": "apparel",
+        "itemQty": "1",
+        "itemPriceUsd": "200.01",
+        "secondUnitPriceUsd": "0.00",
+        "originDomesticCostUsd": "0.00",
+        "intlShippingUsd": "20.00",
+        "insuranceUsd": "0.00",
+        "kcsRateKrw": "1400.00",
+        "taxableFreightMode": "actual",
+        "seaParcelFreightKrw": "0",
+        "ftaZeroDuty": "0",
+        "useCustomDutyRate": "0",
+        "customDutyRatePct": "0.00",
+        "isCombinedOrder": "0",
+        "combinedOtherGoodsUsd": "0.00",
+        "combinedOtherShippingUsd": "0.00",
+        "combinedOtherInsuranceUsd": "0.00"
+      },
+      "expected": {
+        "totalTaxKrw": "74840",
+        "totalLandedCostKrw": "382854"
+      }
+    },
+    {
+      "id": "kr-34-postal-formal-boundary-1000-01-itemized",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "kr-overseas-duty-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "CUSTOMS-ACT-81",
+        "KCS-POSTAL-1000",
+        "VAT-ACT-29-30"
+      ],
+      "derivation": [
+        "Postal/EMS $1,000.01 boundary -> requiresFormalDeclaration=true (itemized): CIF 1,400,014 -> 8% duty 112,000 + 10% VAT 151,200 = 263,200 KRW"
+      ],
+      "input": {
+        "dispatchCountry": "OTHER",
+        "shippingMethod": "postal_ems",
+        "tariffMode": "itemized_general",
+        "category": "watches",
+        "itemQty": "1",
+        "itemPriceUsd": "1000.01",
+        "secondUnitPriceUsd": "0.00",
+        "originDomesticCostUsd": "0.00",
+        "intlShippingUsd": "0.00",
+        "insuranceUsd": "0.00",
+        "kcsRateKrw": "1400.00",
+        "taxableFreightMode": "actual",
+        "seaParcelFreightKrw": "0",
+        "ftaZeroDuty": "0",
+        "useCustomDutyRate": "0",
+        "customDutyRatePct": "0.00",
+        "isCombinedOrder": "0",
+        "combinedOtherGoodsUsd": "0.00",
+        "combinedOtherShippingUsd": "0.00",
+        "combinedOtherInsuranceUsd": "0.00"
+      },
+      "expected": {
+        "requiresFormalDeclaration": true,
+        "taxableValueKrw": "1400014",
+        "customsDutyKrw": "112000",
+        "ictKrw": "0",
+        "vatKrw": "151200",
+        "totalTaxKrw": "263200",
+        "totalLandedCostKrw": "1663214"
+      }
+    },
+    {
+      "id": "kr-35-postal-simplified-luxury-1000-goods-over-1923k-cif",
+      "origin": "independent-hand-calculation",
+      "kind": "boundary",
+      "ruleVersion": "kr-overseas-duty-2026",
+      "evaluationDate": "2026-06-15",
+      "sourceRefs": [
+        "CUSTOMS-DECREE-SCHED2-2023",
+        "VAT-ACT-27-8"
+      ],
+      "derivation": [
+        "Postal simplified watch $1,000 goods + $400 freight @ 1,400 = 1,960,000 KRW CIF (> 1,923,000) -> 288,450 + floor(37,000*45%) = 305,100 KRW, VAT 0"
+      ],
+      "input": {
+        "dispatchCountry": "OTHER",
+        "shippingMethod": "postal_ems",
+        "tariffMode": "postal_simplified",
+        "category": "watches",
+        "itemQty": "1",
+        "itemPriceUsd": "1000.00",
+        "secondUnitPriceUsd": "0.00",
+        "originDomesticCostUsd": "0.00",
+        "intlShippingUsd": "400.00",
+        "insuranceUsd": "0.00",
+        "kcsRateKrw": "1400.00",
+        "taxableFreightMode": "actual",
+        "seaParcelFreightKrw": "0",
+        "ftaZeroDuty": "0",
+        "useCustomDutyRate": "0",
+        "customDutyRatePct": "0.00",
+        "isCombinedOrder": "0",
+        "combinedOtherGoodsUsd": "0.00",
+        "combinedOtherShippingUsd": "0.00",
+        "combinedOtherInsuranceUsd": "0.00"
+      },
+      "expected": {
+        "requiresFormalDeclaration": false,
+        "taxableValueKrw": "1960000",
+        "simplifiedTaxKrw": "305100",
+        "vatKrw": "0",
+        "totalTaxKrw": "305100",
+        "totalLandedCostKrw": "2265100"
+      }
+    }
+  ]
+}

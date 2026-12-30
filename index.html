@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="ko" data-region="KR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="author" content="TaiOne">
+  <meta name="theme-color" content="#f5f3ee">
+  <meta name="description" content="대한민국 2026 해외직구 관세·부가세·개별소비세·간이세율 계산기: 목록통관($150/미국 $200), 2023 개정 우편물 간이세율(18%/15%), 20만원 이하 항공 자가사용 선편운임 특례, 고급시계·가방 개당 개소세 — 100% 오프라인.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="해외직구 관세·부가세 계산기 (한국 2026)">
+  <meta property="og:description" content="관세청 2026 기준 목록통관/일반통관 면세, 우편물 간이세율(별표 2), 20만원 이하 항공운임 특례, 고급품 개별소비세·교육세·부가세 정밀 BigInt 계산기.">
+  <title>해외직구 관세·부가세 계산기 (2026)</title>
+  <!-- web:head -->
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icons/app-192.png">
+  <link rel="apple-touch-icon" href="./icons/app-180.png">
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./version.js"></script>
+  <script defer src="./locales.js"></script>
+  <script defer src="./calc-kit.js"></script>
+  <script defer src="./calc-descriptor.js"></script>
+  <script defer src="./calc.js"></script>
+  <script defer src="./app.js"></script>
+  <script defer src="./site.js"></script>
+  <script defer src="./download.js"></script>
+  <script defer src="./versions.js"></script>
+  <!-- /web:head -->
+</head>
+<body>
+  <main data-region="KR">
+    <header class="topbar">
+      <div class="brand">
+        <div class="title-row">
+          <svg class="brand-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7Z"/><path d="M8 7V5a4 4 0 0 1 8 0v2"/><path d="M9 13h6"/></svg>
+          <strong id="appTitle" data-text="appTitle">해외직구 관세·부가세 계산기</strong>
+          <span id="regionBadge" class="region-pill" dir="ltr" data-text="regionBadge">KR · 2026 KCS</span>
+        </div>
+        <span class="ver-wrap" dir="ltr">
+          <small id="version"></small>
+          <small class="beta-tag">· Beta</small>
+          <small class="byline">by TaiOne</small>
+        </span>
+      </div>
+      <div class="top-actions">
+        <button id="langToggleBtn" type="button" class="icon-btn" aria-label="Switch language to English" data-aria-label="ariaLangToggle" data-text="langToggleLabel">EN</button>
+        <button id="undoStepBtn" type="button" class="icon-btn" aria-label="실행 취소" data-aria-label="ariaUndo" disabled>↶</button>
+        <button id="redoStepBtn" type="button" class="icon-btn" aria-label="다시 실행" data-aria-label="ariaRedo" disabled>↷</button>
+        <button id="share" type="button" class="icon-btn" aria-label="앱 링크 공유" data-aria-label="ariaShare">↗</button>
+        <button id="help" type="button" class="icon-btn" aria-label="도움말 및 설정" data-aria-label="ariaHelp" aria-haspopup="dialog">?</button>
+      </div>
+    </header>
+
+    <div id="lawReview" class="law-banner" role="status" hidden>
+      <span data-text="lawReviewText">안내: 2026년 기준 검토 기한이 도래했습니다. 관세청(customs.go.kr) 최신 세율 및 면세 기준을 확인하세요.</span>
+    </div>
+
+    <div id="storageBanner" class="storage-banner" role="status" hidden>
+      <span id="storageBannerText" data-text="storageRecoveryMsg">저장된 데이터를 읽을 수 없거나 최신 버전 형식입니다. 기본값이 적용되었습니다.</span>
+      <button id="recoverStorageBtn" type="button" class="btn-ghost" data-text="storageRecoverBtn">저장소 초기화</button>
+    </div>
+
+    <div id="errorBanner" class="storage-banner" role="alert" hidden>
+      <span data-text="errorRecovery">예기치 않은 오류가 발생했습니다. 입력을 초기화하거나 페이지를 새로고침하세요.</span>
+      <button id="errorReset" type="button" class="btn-ghost" data-text="reset">초기화</button>
+    </div>
+
+    <nav class="mobile-tabs" role="tablist" aria-label="계산기 섹션" data-aria-label="ariaMobileTabs">
+      <button id="tab-result" type="button" class="tab-btn is-active" role="tab" aria-selected="true" aria-controls="panel-result" tabindex="0" data-tab="result" data-text="tabResult">결과</button>
+      <button id="tab-input" type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-input" tabindex="-1" data-tab="input" data-text="tabInput">입력</button>
+      <button id="tab-detail" type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-detail" tabindex="-1" data-tab="detail" data-text="tabDetail">상세</button>
+    </nav>
+
+    <div class="workbench-grid" data-active-tab="result">
+      <section id="panel-result" class="card hero-card" role="tabpanel" aria-labelledby="tab-result" data-panel="result" aria-live="polite">
+        <div class="hero-head">
+          <span id="heroLabelOut" class="label" data-text="heroLabel">예상 총 납부세액 (관세+내국세)</span>
+          <span id="statusPill" class="status-pill" data-status="warn">과세 대상 · 목록통관 초과</span>
+        </div>
+
+        <div class="hero-metric">
+          <output id="heroTotalOut" dir="ltr">74,840원</output>
+          <span id="heroSubOut" class="sub-metric num" dir="ltr">총 구매비용(세금 포함): 382,854원 · 면세한도 $200.00</span>
+        </div>
+
+        <div class="compare-bars" aria-hidden="true">
+          <div class="bar-row">
+            <span class="bar-label" data-text="barCifLabel">실제 CIF</span>
+            <div class="bar-track"><span id="barCifFill" class="bar-fill"></span></div>
+            <strong id="barCifVal" class="bar-val num" dir="ltr">308,014원</strong>
+          </div>
+          <div class="bar-row">
+            <span class="bar-label" data-text="barDutyLabel">관세 / 간이세</span>
+            <div class="bar-track"><span id="barDutyFill" class="bar-fill is-info"></span></div>
+            <strong id="barDutyVal" class="bar-val num" dir="ltr">40,040원</strong>
+          </div>
+          <div class="bar-row">
+            <span class="bar-label" data-text="barVatLabel">부가세+개소세</span>
+            <div class="bar-track"><span id="barVatFill" class="bar-fill is-warn"></span></div>
+            <strong id="barVatVal" class="bar-val num" dir="ltr">34,800원</strong>
+          </div>
+          <div class="bar-row">
+            <span class="bar-label" data-text="barLandedLabel">총 도착원가</span>
+            <div class="bar-track"><span id="barLandedFill" class="bar-fill is-net"></span></div>
+            <strong id="barLandedVal" class="bar-val num accent-text" dir="ltr">382,854원</strong>
+          </div>
+        </div>
+
+        <div class="hero-foot-grid">
+          <div class="foot-cell">
+            <span class="muted" data-text="kpiDutyLabel">관세 / 간이세액</span>
+            <strong id="dutyOut" class="num accent-text" dir="ltr">40,040원</strong>
+            <small id="dutySub" class="cell-sub num" dir="ltr">적용세율: 13.00% (HSK 6109109000)</small>
+          </div>
+          <div class="foot-cell">
+            <span class="muted" data-text="kpiVatLabel">수입 부가가치세 (10%)</span>
+            <strong id="vatOut" class="num" dir="ltr">34,800원</strong>
+            <small id="vatSub" class="cell-sub num" dir="ltr">과세가격: 308,014원</small>
+          </div>
+          <div class="foot-cell">
+            <span class="muted" data-text="kpiLuxuryLabel">개별소비세 + 교육세</span>
+            <strong id="luxuryOut" class="num" dir="ltr">0원</strong>
+            <small id="luxurySub" class="cell-sub num" dir="ltr">고급시계·가방 개당 200만원 초과분</small>
+          </div>
+          <div class="foot-cell">
+            <span class="muted" data-text="kpiLandedLabel">총 예상 구매비용</span>
+            <strong id="landedOut" class="num" dir="ltr">382,854원</strong>
+            <small id="landedSub" class="cell-sub num" dir="ltr">실운임 포함 CIF + 총세액</small>
+          </div>
+        </div>
+
+        <div id="panel-detail" class="compare-box" role="tabpanel" aria-labelledby="tab-detail" data-panel="detail">
+          <div class="compare-head">
+            <strong data-text="compareTitle">통관 유형 및 세목별 상세 내역</strong>
+            <span class="trace-tag"><span data-text="traceLabel">적용 규칙</span>: <code id="traceRuleVal" dir="ltr">—</code></span>
+          </div>
+          <table class="detail-table">
+            <tbody>
+              <tr>
+                <td data-text="rowTrackLabel">통관 유형 / 면세한도</td>
+                <td id="rowTrackOut" class="num" dir="ltr">목록통관 · $200.00</td>
+              </tr>
+              <tr>
+                <td data-text="rowGoodsUsdLabel">면세 판정 물품가격 (USD)</td>
+                <td id="rowGoodsUsdOut" class="num" dir="ltr">$200.01</td>
+              </tr>
+              <tr>
+                <td data-text="rowTaxableFreightLabel">과세 운임 (실운임 vs 선편특례)</td>
+                <td id="rowTaxableFreightOut" class="num" dir="ltr">28,000원</td>
+              </tr>
+              <tr>
+                <td data-text="rowTaxableValLabel">과세가격 (CIF, 1원 미만 절사)</td>
+                <td id="rowTaxableValOut" class="num" dir="ltr">308,014원</td>
+              </tr>
+              <tr>
+                <td data-text="rowIctDetailLabel">개별소비세 (20%) / 교육세 (30%)</td>
+                <td id="rowIctDetailOut" class="num" dir="ltr">0원 / 0원</td>
+              </tr>
+            </tbody>
+          </table>
+          <p id="validationMsg" class="validation-msg" role="alert" hidden></p>
+          <p id="policyNotice" class="policy-notice" role="status" hidden></p>
+        </div>
+
+        <div class="action-bar">
+          <button id="copySummaryBtn" type="button" class="btn-primary" data-text="copySummary">요약 복사</button>
+          <button id="exportCsvBtn" type="button" class="btn-secondary" data-text="exportCsv">CSV 내보내기</button>
+          <button id="printBtn" type="button" class="btn-secondary" data-text="printBtn">A4 인쇄</button>
+          <button id="shareBtn" type="button" class="btn-secondary" data-text="shareBtn">공유</button>
+          <button id="shareIncludeScenarioBtn" type="button" class="chip-toggle" aria-pressed="false" data-text="shareIncludeLabel">시나리오 포함</button>
+        </div>
+      </section>
+
+      <section id="panel-input" class="card input-card" role="tabpanel" aria-labelledby="tab-input" data-panel="input">
+        <div class="card-head">
+          <strong data-text="inputsTitle">배송·품목·가격 및 과세 옵션 (2026)</strong>
+          <button id="resetBtn" type="button" class="btn-link" data-text="reset">초기화</button>
+        </div>
+        <p id="inputValidationMsg" class="validation-msg" role="alert" hidden></p>
+
+        <div class="preset-row" role="group" aria-label="예시 시나리오" data-aria-label="ariaPresets">
+          <button id="presetUsCliffBtn" type="button" class="chip-btn is-active" data-text="presetUsCliff">미국 $200.01 의류</button>
+          <button id="presetPostalSimpBtn" type="button" class="chip-btn" data-text="presetPostalSimp">미국 EMS 18% 간이</button>
+          <button id="presetLuxuryWatchBtn" type="button" class="chip-btn" data-text="presetLuxuryWatch">고급시계 $3,500</button>
+          <button id="presetAirCapBtn" type="button" class="chip-btn" data-text="presetAirCap">20만원 이하 선편운임</button>
+        </div>
+
+        <div class="form-grid">
+          <label class="field">
+            <span data-text="countryLabel">발송 국가 (제조국 아님)</span>
+            <select id="dispatchCountryIn">
+              <option value="US" data-text="countryUs">미국발 (US · 특송 목록 $200)</option>
+              <option value="OTHER" data-text="countryOther">미국 외 국가 ($150)</option>
+            </select>
+          </label>
+          <label class="field">
+            <span data-text="shippingLabel">배송 방식</span>
+            <select id="shippingMethodIn">
+              <option value="express" data-text="shipExpress">특송화물 (Express Courier)</option>
+              <option value="postal_ems" data-text="shipPostal">국제우편 / EMS ($150 한도)</option>
+            </select>
+          </label>
+          <label class="field">
+            <span data-text="tariffModeLabel">과세 방식</span>
+            <select id="tariffModeIn">
+              <option value="itemized_general" data-text="modeItemized">일반 세목별 과세 (관세+부가세)</option>
+              <option value="postal_simplified" data-text="modeSimplified">우편물 간이세율 (별표 2 · 부가세 면제)</option>
+            </select>
+          </label>
+          <label class="field">
+            <span data-text="categoryLabel">품목 (대표 HSK)</span>
+            <select id="categoryIn">
+              <option value="apparel" data-text="catApparel">의류 (13% · 목록 · 6109109000)</option>
+              <option value="footwear" data-text="catFootwear">신발 (13% · 목록 · 6404110000)</option>
+              <option value="bags" data-text="catBags">가방·핸드백 (8% · 고급품 · 4202211090)</option>
+              <option value="cosmetics_general" data-text="catCosGen">일반 화장품 (6.5% WTO · 목록 · 3304992000)</option>
+              <option value="cosmetics_functional" data-text="catCosFunc">기능성 화장품 (6.5% · 일반통관 $150)</option>
+              <option value="electronics_it" data-text="catElecIt">일반 전자·IT (0% WTO · 목록 · 8517143000)</option>
+              <option value="electronics_radio" data-text="catElecRadio">전파법 방송통신기기 (0% · 일반통관 $150)</option>
+              <option value="supplements" data-text="catSupp">건강기능식품 (8% · 일반통관 $150 · 2106909099)</option>
+              <option value="food" data-text="catFood">가공식품·과자 (8% · 일반통관 $150 · 1905901050)</option>
+              <option value="toys" data-text="catToys">완구·피규어 (8% · 목록 · 9503003493)</option>
+              <option value="watches" data-text="catWatches">시계 (8% · 고급품 · 9102129020)</option>
+              <option value="books" data-text="catBooks">인쇄 서적 (0% · 부가세 면세 · 4901101000)</option>
+            </select>
+          </label>
+          <label class="field">
+            <span data-text="itemPriceLabel">물품가격 (USD $)</span>
+            <input id="itemPriceUsdIn" type="text" inputmode="decimal" autocomplete="off" value="200.01">
+          </label>
+          <label class="field">
+            <span data-text="kcsRateLabel">관세청 고시환율 (KRW/USD)</span>
+            <input id="kcsRateKrwIn" type="text" inputmode="decimal" autocomplete="off" value="1400.00">
+          </label>
+          <label class="field">
+            <span data-text="intlShipLabel">국제배송비 (USD $)</span>
+            <input id="intlShippingUsdIn" type="text" inputmode="decimal" autocomplete="off" value="20.00">
+          </label>
+          <label class="field">
+            <span data-text="originCostLabel">현지 내 배송비·세금 (USD $)</span>
+            <input id="originDomesticCostUsdIn" type="text" inputmode="decimal" autocomplete="off" value="0.00">
+          </label>
+        </div>
+
+        <details class="sub-section">
+          <summary data-text="advCostSectionTitle">수량·보험료·고급품 2번째 단가 및 운임 특례</summary>
+          <div class="form-grid">
+            <label class="field">
+              <span data-text="qtyLabel">동일 단가 수량 (개)</span>
+              <input id="itemQtyIn" type="text" inputmode="numeric" autocomplete="off" value="1">
+            </label>
+            <label class="field">
+              <span data-text="insuranceLabel">국제 보험료 (USD $)</span>
+              <input id="insuranceUsdIn" type="text" inputmode="decimal" autocomplete="off" value="0.00">
+            </label>
+            <label id="secondUnitWrap" class="field span-2" hidden>
+              <span data-text="secondUnitLabel">별도 단가 고급품 1개 추가 가격 (USD $, 개당 개소세)</span>
+              <input id="secondUnitPriceUsdIn" type="text" inputmode="decimal" autocomplete="off" value="0.00">
+            </label>
+            <label class="field">
+              <span data-text="freightModeLabel">과세 운임 산정 기준</span>
+              <select id="taxableFreightModeIn">
+                <option value="actual" data-text="freightActual">실제 운임 (기본)</option>
+                <option value="air_low_value_cap" data-text="freightAirCap">20만원 이하 항공 자가사용 선편운임 특례</option>
+              </select>
+            </label>
+            <label id="seaFreightWrap" class="field" hidden>
+              <span data-text="seaFreightLabel">선편 소포 기준 운임 (KRW 원)</span>
+              <input id="seaParcelFreightKrwIn" type="text" inputmode="numeric" autocomplete="off" value="0">
+            </label>
+          </div>
+        </details>
+
+        <details class="sub-section">
+          <summary data-text="overrideSectionTitle">FTA 협정세율 · 사용자 지정 관세율 · 합산과세</summary>
+          <div class="form-grid">
+            <label class="field">
+              <span data-text="ftaLabel">FTA 0% 원산지증명 적용</span>
+              <select id="ftaZeroDutyIn">
+                <option value="0" data-text="noOption">아니오</option>
+                <option value="1" data-text="yesOption">예 (관세 0%)</option>
+              </select>
+            </label>
+            <label class="field">
+              <span data-text="useCustomLabel">직접 관세율 입력 (기본/협정)</span>
+              <select id="useCustomDutyRateIn">
+                <option value="0" data-text="noOption">아니오 (대표 HSK 세율)</option>
+                <option value="1" data-text="yesOption">예 (사용자 지정)</option>
+              </select>
+            </label>
+            <label id="customDutyWrap" class="field span-2" hidden>
+              <span data-text="customDutyLabel">사용자 지정 관세율 (%)</span>
+              <input id="customDutyRatePctIn" type="text" inputmode="decimal" autocomplete="off" value="0.00">
+            </label>
+            <label class="field span-2">
+              <span data-text="combinedLabel">합산과세 해당 여부 (동일 B/L 분할 또는 동일 판매자 당일 분할구매)</span>
+              <select id="isCombinedOrderIn">
+                <option value="0" data-text="noOption">아니오 (단독 주문 / 다른 날짜 구매·별도 B/L)</option>
+                <option value="1" data-text="yesOption">예 (합산과세 적용)</option>
+              </select>
+            </label>
+            <label id="combGoodsWrap" class="field" hidden>
+              <span data-text="combGoodsLabel">합산 대상 타 주문 물품가 (USD $)</span>
+              <input id="combinedOtherGoodsUsdIn" type="text" inputmode="decimal" autocomplete="off" value="0.00">
+            </label>
+            <label id="combShipWrap" class="field" hidden>
+              <span data-text="combShipLabel">합산 대상 타 주문 운임 (USD $)</span>
+              <input id="combinedOtherShippingUsdIn" type="text" inputmode="decimal" autocomplete="off" value="0.00">
+            </label>
+            <label id="combInsWrap" class="field span-2" hidden>
+              <span data-text="combInsLabel">합산 대상 타 주문 보험료 (USD $)</span>
+              <input id="combinedOtherInsuranceUsdIn" type="text" inputmode="decimal" autocomplete="off" value="0.00">
+            </label>
+          </div>
+        </details>
+      </section>
+    </div>
+  </main>
+
+  <dialog id="helpDialog" class="help-dialog">
+    <div class="dialog-head">
+      <strong data-text="helpTitle">도움말, 법령 출처 및 로컬 저장</strong>
+      <button id="closeHelpBtn" type="button" class="btn-secondary" data-text="closeBtn">닫기</button>
+    </div>
+    <div class="dialog-body">
+      <div class="storage-controls">
+        <button id="saveLocalBtn" type="button" class="chip-toggle" aria-pressed="false" data-text="saveLocalLabel">이 브라우저에 입력값 저장</button>
+        <button id="clearSavedBtn" type="button" class="btn-secondary" data-text="clearSavedBtn">저장 데이터 삭제</button>
+      </div>
+      <h3 data-text="sourcesTitle">2026 공식 법령 출처 및 유의사항</h3>
+      <p data-text="sourcesBody"></p>
+      <!-- web:install -->
+      <h3 data-text="updates">업데이트 및 오프라인 사본</h3>
+      <button id="update" type="button" class="btn-secondary" hidden data-text="updateBtn">업데이트 확인</button>
+      <p data-text="browserUpdates">이 웹 앱은 오프라인 사용을 위해 자동으로 캐시됩니다.</p>
+      <p id="updateStatus" class="muted" role="status"></p>
+      <a id="offline" class="btn-secondary" href="./offline.html" download="kr-overseas-duty-offline.html" data-text="offlineLink">오프라인 HTML 다운로드</a>
+      <p data-text="downloadHelp">인터넷 없이 실행되는 SHA-256 CSP 단일 HTML 사본입니다.</p>
+      <div id="versions" hidden>
+        <p id="versionNotice"></p>
+        <p id="activeVersion"></p>
+        <ul id="pastVersions"></ul>
+        <a id="allVersions" href="./history/">모든 버전</a>
+      </div>
+      <!-- /web:install -->
+      <p class="license-row">
+        <a id="moreApps" href="https://peterkuo.github.io/webApps/" target="_blank" rel="noopener">All TaiOne WebApps</a>
+        <span>·</span>
+        <a id="feedback" href="https://peterkuo.github.io/webApps/feedback/?app=kr-overseas-duty" target="_blank" rel="noopener">Feedback</a>
+        <span>·</span>
+        <a href="./LICENSE" dir="ltr">MIT License</a>
+      </p>
+    </div>
+  </dialog>
+
+  <div id="toast" class="toast" popover="manual" role="status" aria-live="polite">
+    <span id="toastText"></span>
+    <button id="undoBtn" type="button" class="btn-ghost" hidden data-text="undoBtn">실행 취소</button>
+  </div>
+</body>
+</html>
