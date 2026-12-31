@@ -144,7 +144,8 @@ const messages = {
     toastSavedClear: '저장된 브라우저 데이터가 삭제되었습니다.',
     toastSaveFailed: '로컬 저장 실패 (저장 공간 부족 또는 차단됨).',
     toastQuotaFail: '로컬 저장을 활성화할 수 없습니다.',
-    toastClearFailed: '저장된 키를 모두 삭제하지 못했습니다.'
+    toastClearFailed: '저장된 키를 모두 삭제하지 못했습니다.',
+    author: "TaiOne은 대만의 영어 이름인 Taiwan과 발음이 비슷해요. 이 작은 도구들이 마음에 드셨다면 대만도 조금 더 좋아해 주시면 좋겠어요."
   },
   en: {
     appTitle: 'Korea Overseas Direct Purchase Duty Calculator',
@@ -289,7 +290,8 @@ const messages = {
     toastSavedClear: 'Saved browser data cleared.',
     toastSaveFailed: 'Could not save locally (storage full or blocked).',
     toastQuotaFail: 'Could not enable local saving (storage full or blocked).',
-    toastClearFailed: 'Could not clear all saved keys in this browser.'
+    toastClearFailed: 'Could not clear all saved keys in this browser.',
+    author: "TaiOne sounds like Taiwan. If these little tools make your day a bit easier, I hope they’ll bring Taiwan a little closer to your heart."
   }
 };
 
