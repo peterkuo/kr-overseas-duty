@@ -10,7 +10,7 @@
   <meta property="og:title" content="해외직구 관세·부가세 계산기 (한국 2026)">
   <meta property="og:description" content="관세청 2026 기준 목록통관/일반통관 면세, 우편물 간이세율(별표 2), 20만원 이하 항공운임 특례, 고급품 개별소비세·교육세·부가세 정밀 BigInt 계산기.">
   <title>해외직구 관세·부가세 계산기 (2026)</title>
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-ygKk0kfOO4kMb8Lrw1f1tyJwpFjssZFhUEyEz9ff7rY=' 'sha256-iTCGRAk2JHWjYpo1R0jCu85j5jZYFx11VhM9oZrm/kM=' 'sha256-U7ua/l4b+vHYZNe3eYLVJKaG3QQRcmJ9ae159QWpm/A=' 'sha256-gY3eWMtJRgzCxCqBEApgMzlMYc82Koc6YJ+UJ3cs3XM=' 'sha256-dsWRPVz1C7aUOJHtldfjs47z//CYz7gIrS10qtdBcvM=' 'sha256-7r1QPYCZY4wQj9g/Qdcocpvvuyoc1PyzbbmG2p0TU3w='; style-src 'sha256-pien4+JzNKFDz7no7axy8xwFrouc9Hxft5uUZqey1UI='; img-src 'self' data:; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-2nZo/F03oOyroxZzVbhkbNLxnE6PJE+xiRUr5cMzcX4=' 'sha256-UZzwhhEl1oP96xhC7IlhheswUGdbwXawKirhLIUsQ/o=' 'sha256-U7ua/l4b+vHYZNe3eYLVJKaG3QQRcmJ9ae159QWpm/A=' 'sha256-gY3eWMtJRgzCxCqBEApgMzlMYc82Koc6YJ+UJ3cs3XM=' 'sha256-dsWRPVz1C7aUOJHtldfjs47z//CYz7gIrS10qtdBcvM=' 'sha256-cHdnCxN5hz/WWjV0GrbGyTahyauCAc/7533cqRu4ThE='; style-src 'sha256-pien4+JzNKFDz7no7axy8xwFrouc9Hxft5uUZqey1UI='; img-src 'self' data:; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="robots" content="noindex">
   <style>
 :root {
@@ -913,6 +913,7 @@ button:disabled { opacity: 0.45; cursor: not-allowed; }
       <h3 data-text="sourcesTitle">2026 공식 법령 출처 및 유의사항</h3>
       <p data-text="sourcesBody"></p>
     <p data-text="fixedVersion"></p>
+      <p class="help-share-row"><button type="button" id="helpShareApp" class="help-share-app" data-text="shareApp">Share this app</button></p>
       <p class="taione-author" data-text="author">TaiOne sounds like Taiwan. If these little tools make your day a bit easier, I hope they’ll bring Taiwan a little closer to your heart.</p>
       <p class="license-row">
         <a id="moreApps" href="https://peterkuo.github.io/webApps/" target="_blank" rel="noopener">All TaiOne WebApps</a>
@@ -949,7 +950,7 @@ SOFTWARE.</pre></details>
     <button id="undoBtn" type="button" class="btn-ghost" hidden data-text="undoBtn">실행 취소</button>
   </div>
 <script>
-const RELEASE = 'v003';
+const RELEASE = 'v004';
 </script>
 <script>
 'use strict';
@@ -1099,7 +1100,8 @@ const messages = {
     toastSaveFailed: '로컬 저장 실패 (저장 공간 부족 또는 차단됨).',
     toastQuotaFail: '로컬 저장을 활성화할 수 없습니다.',
     toastClearFailed: '저장된 키를 모두 삭제하지 못했습니다.',
-    author: "TaiOne은 대만의 영어 이름인 Taiwan과 발음이 비슷해요. 이 작은 도구들이 마음에 드셨다면 대만도 조금 더 좋아해 주시면 좋겠어요."
+    author: "TaiOne은 대만의 영어 이름인 Taiwan과 발음이 비슷해요. 이 작은 도구들이 마음에 드셨다면 대만도 조금 더 좋아해 주시면 좋겠어요.",
+    shareApp: "이 앱 공유하기"
   },
   en: {
     appTitle: 'Korea Overseas Direct Purchase Duty Calculator',
@@ -1245,7 +1247,8 @@ const messages = {
     toastSaveFailed: 'Could not save locally (storage full or blocked).',
     toastQuotaFail: 'Could not enable local saving (storage full or blocked).',
     toastClearFailed: 'Could not clear all saved keys in this browser.',
-    author: "TaiOne sounds like Taiwan. If these little tools make your day a bit easier, I hope they’ll bring Taiwan a little closer to your heart."
+    author: "TaiOne sounds like Taiwan. If these little tools make your day a bit easier, I hope they’ll bring Taiwan a little closer to your heart.",
+    shareApp: "Share this app"
   }
 };
 
@@ -11243,6 +11246,20 @@ if (typeof document !== 'undefined') {
 if (isNodeCjs) {
   module.exports = calcMod;
 }
+})();
+
+;(() => {
+  const b = typeof document !== 'undefined' && document.getElementById('helpShareApp');
+  if (!b || b.dataset.boundShareApp) return;
+  b.dataset.boundShareApp = '1';
+  b.addEventListener('click', async () => {
+    const u = (location.protocol === 'http:' || location.protocol === 'https:') ? (location.origin + location.pathname) : location.href;
+    const title = document.title || '';
+    try {
+      if (navigator.share) { await navigator.share({ title, url: u }); return; }
+    } catch (e) { if (e && e.name === 'AbortError') return; }
+    try { await navigator.clipboard.writeText(u); } catch { window.prompt('URL', u); }
+  });
 })();
 </script>
 </body>
